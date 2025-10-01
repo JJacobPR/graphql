@@ -1,5 +1,15 @@
+scalar void
+
 type Query {
   jobs: [Job!]
+  job(id: ID!): Job
+  company(id: ID!): Company
+}
+
+type Mutation {
+  createJob(input: JobInput!): Job!
+  deleteJob(id: ID!): void
+  updateJob(id: ID!, input: JobInput!): Job!
 }
 
 """
@@ -19,5 +29,11 @@ type Job {
 type Company {
   id: ID!
   name: String!
+  description: String
+  jobs: [Job!]
+}
+
+input JobInput {
+  title: String!
   description: String
 }
