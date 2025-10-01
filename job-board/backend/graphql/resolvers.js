@@ -1,10 +1,14 @@
-import { getJobs, getJob, getJobsByCompany, createJob, deleteJob, updateJob } from "../db/jobs.js";
+import { getJobs, getJob, getJobsByCompany, createJob, deleteJob, updateJob, getJobPages } from "../db/jobs.js";
 import { companyLoader, getCompany } from "../db/companies.js";
 import { GraphQLError } from "graphql";
 
 export const resolvers = {
   Query: {
-    jobs: async () => getJobs(),
+    jobs: async (_, { limit, offset }) => {
+      const items = await getJobs(limit, offset);
+      const totalCount = await getJobPages();
+      return { items, totalCount };
+    },
     job: async (_, { id }) => getJob(id),
     company: async (_, { id }) => {
       const company = await getCompany(id);

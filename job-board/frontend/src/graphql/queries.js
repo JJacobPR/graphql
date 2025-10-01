@@ -22,22 +22,26 @@ export const client = new ApolloClient({
   cache: new InMemoryCache(),
 });
 
-export const getJobs = async () => {
+export const getJobs = async ({ limit, offset }) => {
   const { data } = await client.query({
     query: gql`
-      query getJobs {
-        jobs {
-          id
-          title
-          description
-          date
-          company {
+      query getJobs($limit: Int, $offset: Int) {
+        jobs(limit: $limit, offset: $offset) {
+          items {
             id
-            name
+            title
+            description
+            date
+            company {
+              id
+              name
+            }
           }
+          totalCount
         }
       }
     `,
+    variables: { limit, offset },
     fetchPolicy: "network-only",
   });
 
