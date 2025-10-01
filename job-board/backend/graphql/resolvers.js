@@ -1,5 +1,5 @@
 import { getJobs, getJob, getJobsByCompany, createJob, deleteJob, updateJob } from "../db/jobs.js";
-import { getCompany } from "../db/companies.js";
+import { companyLoader, getCompany } from "../db/companies.js";
 import { GraphQLError } from "graphql";
 
 export const resolvers = {
@@ -27,7 +27,7 @@ export const resolvers = {
   },
   Job: {
     date: (job) => job.createdAt.slice(0, 10),
-    company: (job) => getCompany(job.companyId),
+    company: (job) => companyLoader.load(job.companyId),
   },
   Company: {
     jobs: (company) => getJobsByCompany(company.id),
